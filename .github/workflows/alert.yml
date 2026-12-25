@@ -1,0 +1,63 @@
+name: Polymarket Whale & UMA Alerts
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without posting webhooks (preview in logs)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: polymarket-whale-alerts
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore deduplication state cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .alert_state.json
+          key: alert-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            alert-state-
+
+      - name: Run Polymarket Whale & UMA Alert Bot
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MIN_WHALE_USD: ${{ vars.MIN_WHALE_USD || '5000' }}
+          MIN_UMA_RISK: ${{ vars.MIN_UMA_RISK || '60' }}
+          WATCH_WALLETS: ${{ vars.WATCH_WALLETS || '' }}
+          INCLUDE_TOP_WHALES: ${{ vars.INCLUDE_TOP_WHALES || '0' }}
+          STATE_FILE: .alert_state.json
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+        run: python3 alert_bot.py
+
+      - name: Save updated deduplication state cache
+        if: always() && hashFiles('.alert_state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .alert_state.json
+          key: alert-state-${{ github.run_id }}-${{ github.run_attempt }}
