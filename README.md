@@ -75,6 +75,15 @@ python3 alert_bot.py --dry-run --json
 
 ---
 
+## Live RSS 2.0 & JSON Feed 1.1 Alternative
+
+Need zero-setup polling without configuring Discord or Telegram webhooks? Subscribe any RSS reader, agent loop, or automation workflow directly to **Sharp v2.4.0** live syndication feeds (whales, UMA OracleWatch disputes, and **89 live Polymarket Perps** at [`sharp.monis.dpdns.org/perps`](https://sharp.monis.dpdns.org/perps)):
+
+- **RSS 2.0:** [`https://sharp.monis.dpdns.org/feed.xml`](https://sharp.monis.dpdns.org/feed.xml)
+- **JSON Feed 1.1:** [`https://sharp.monis.dpdns.org/feed.json`](https://sharp.monis.dpdns.org/feed.json)
+
+---
+
 ## Transparent Builder Fee Disclosure
 
 Links inside alerts route to [Sharp (`sharp.monis.dpdns.org`)](https://sharp.monis.dpdns.org/?src=alert-bot), a **100% non-custodial** Polymarket CLOB V2 terminal where your wallet signs EIP-712 orders locally (zero custody, zero KYC). Orders routed through Sharp's active Polymarket CLOB V2 Builder Code carry a transparent protocol builder fee of **`15 bps` taker / `5 bps` maker**. Running this alert bot and reading live signals/disputes is completely free.
@@ -92,7 +101,9 @@ python3 -m unittest discover -s tests -v
 ## Sharp Polymarket Ecosystem
 
 - **Live Terminal & Copy Whales:** [https://sharp.monis.dpdns.org](https://sharp.monis.dpdns.org/?src=alert-bot)
-- **Zero-Dep CLI:** `npx @moni73/sharp-poly-cli`
+- **89 Live Polymarket Perps:** [https://sharp.monis.dpdns.org/perps](https://sharp.monis.dpdns.org/perps)
+- **Live RSS 2.0 & JSON Feed 1.1:** [`/feed.xml`](https://sharp.monis.dpdns.org/feed.xml) · [`/feed.json`](https://sharp.monis.dpdns.org/feed.json)
+- **Zero-Dep CLI:** `npx @moni73/sharp-poly-cli@1.4.0`
 - **Local Copy-Trading Bot:** [adityawirawan002/polymarket-copy-trading-bot](https://github.com/adityawirawan002/polymarket-copy-trading-bot)
 - **Official MCP Registry Server:** `io.github.adityawirawan002/sharp-polymarket` (`https://sharp.monis.dpdns.org/mcp`)
 - **Hugging Face Whale Space:** [Moni73/polymarket-whale-radar](https://huggingface.co/spaces/Moni73/polymarket-whale-radar)
