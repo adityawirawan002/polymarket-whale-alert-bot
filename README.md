@@ -100,10 +100,21 @@ python3 -m unittest discover -s tests -v
 
 ## Sharp Polymarket Ecosystem
 
-- **Live Terminal & Copy Whales:** [https://sharp.monis.dpdns.org](https://sharp.monis.dpdns.org/?src=alert-bot)
-- **89 Live Polymarket Perps:** [https://sharp.monis.dpdns.org/perps](https://sharp.monis.dpdns.org/perps)
-- **Live RSS 2.0 & JSON Feed 1.1:** [`/feed.xml`](https://sharp.monis.dpdns.org/feed.xml) · [`/feed.json`](https://sharp.monis.dpdns.org/feed.json)
-- **Zero-Dep CLI:** `npx @moni73/sharp-poly-cli@1.4.0`
+### 1-Click Live Non-Custodial Terminals
+- **Sharp Polymarket CLOB V2, Copy Whales & 89 Perps:** [`https://sharp.monis.dpdns.org/`](https://sharp.monis.dpdns.org/?src=alert-bot) · [`/perps`](https://sharp.monis.dpdns.org/perps)
+- **Solana Rug-Shield Swap & Top-50 Safety Terminal:** [`https://swap.monis.dpdns.org/`](https://swap.monis.dpdns.org/)
+- **AgentRoute 59-Chain Cross-Chain Bridge & DEX Router:** [`https://route.monis.dpdns.org/`](https://route.monis.dpdns.org/)
+
+### Companion CLI, MCP & Widget Packages
+- **Polymarket Whale & UMA CLI:** `npx @moni73/sharp-poly-cli@1.4.2`
+- **Solana Rug-Shield MCP Server:** `npx @moni73/solana-rug-swap-mcp@1.0.2`
+- **DeFi Agent Toolkit:** `npx @moni73/defi-agent-tools@1.3.1`
+- **59-Chain Embeddable Swap Widget & CLI:** `npx @moni73/swap-widget@1.1.0` (built-in `--preset polymarket-base` for 1-click Polygon USDC funding)
 - **Local Copy-Trading Bot:** [adityawirawan002/polymarket-copy-trading-bot](https://github.com/adityawirawan002/polymarket-copy-trading-bot)
 - **Official MCP Registry Server:** `io.github.adityawirawan002/sharp-polymarket` (`https://sharp.monis.dpdns.org/mcp`)
+
+### Live Feeds & Hugging Face Open Datasets
+- **Live RSS 2.0 & JSON Feed 1.1:** [`/feed.xml`](https://sharp.monis.dpdns.org/feed.xml) · [`/feed.json`](https://sharp.monis.dpdns.org/feed.json)
+- **Polymarket Whale, UMA & Perps Snapshot:** [`Moni73/polymarket-whale-uma-perps-snapshot`](https://huggingface.co/datasets/Moni73/polymarket-whale-uma-perps-snapshot)
+- **Solana Rug-Safety & DeFi Funding Snapshot:** [`Moni73/solana-rug-safety-and-defi-funding-snapshot`](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot)
 - **Hugging Face Whale Space:** [Moni73/polymarket-whale-radar](https://huggingface.co/spaces/Moni73/polymarket-whale-radar)
